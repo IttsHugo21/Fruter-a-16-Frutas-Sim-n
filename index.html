@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutas Simón - Frutería de Calidad en Zaragoza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5a27;
+            --secondary: #f4b400;
+            --accent: #e63946;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-primary { background-color: var(--primary); }
+        .text-primary { color: var(--primary); }
+        .overlay {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5));
+        }
+        .legal-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-800">
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center">
+                    <span class="text-3xl font-bold text-primary tracking-tight">Frutas <span class="text-orange-500">Simón</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#inicio" class="hover:text-primary transition">Inicio</a>
+                    <a href="#nosotros" class="hover:text-primary transition">Nosotros</a>
+                    <a href="#productos" class="hover:text-primary transition">Productos</a>
+                    <a href="#contacto" class="hover:text-primary transition">Contacto</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-600 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 p-4">
+            <a href="#inicio" class="block py-2">Inicio</a>
+            <a href="#nosotros" class="block py-2">Nosotros</a>
+            <a href="#productos" class="block py-2">Productos</a>
+            <a href="#contacto" class="block py-2">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-[80vh] flex items-center justify-center text-white overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&q=80&w=2000" alt="Frutas frescas" class="absolute w-full h-full object-cover">
+        <div class="absolute inset-0 overlay"></div>
+        <div class="relative text-center px-4 max-w-4xl">
+            <h1 class="text-5xl md:text-7xl mb-6">Del árbol a tu mesa en Zaragoza</h1>
+            <p class="text-xl md:text-2xl mb-8 font-light italic">Fruta seleccionada, sabor auténtico y servicio a domicilio en el barrio de San José.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#contacto" class="bg-primary hover:bg-green-800 px-8 py-4 rounded-full font-semibold transition text-lg shadow-lg">Visítanos ahora</a>
+                <a href="tel:670483988" class="bg-white text-primary hover:bg-gray-100 px-8 py-4 rounded-full font-semibold transition text-lg shadow-lg">
+                    <i class="fa-solid fa-phone mr-2"></i> 670 48 39 88
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Características rápidas -->
+    <section class="py-12 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="flex items-center space-x-4">
+                <div class="bg-orange-100 p-4 rounded-full text-orange-600"><i class="fa-solid fa-truck text-2xl"></i></div>
+                <div>
+                    <h3 class="font-bold">Servicio a Domicilio</h3>
+                    <p class="text-sm text-gray-500 text-pretty">Te llevamos la compra a casa en Zaragoza.</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="bg-green-100 p-4 rounded-full text-green-600"><i class="fa-solid fa-star text-2xl"></i></div>
+                <div>
+                    <h3 class="font-bold">4.5 Estrellas en Google</h3>
+                    <p class="text-sm text-gray-500 text-pretty">Avalados por más de 70 clientes satisfechos.</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="bg-red-100 p-4 rounded-full text-red-600"><i class="fa-solid fa-clock text-2xl"></i></div>
+                <div>
+                    <h3 class="font-bold">Horario de Barrio</h3>
+                    <p class="text-sm text-gray-500 text-pretty">Mañanas y tardes para tu comodidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="nosotros" class="py-20 max-w-7xl mx-auto px-4">
+        <div class="flex flex-col md:flex-row gap-12 items-center">
+            <div class="md:w-1/2">
+                <h2 class="text-4xl text-primary mb-6">Tradición y frescura en cada pieza</h2>
+                <p class="text-lg leading-relaxed text-gray-600 mb-6 text-pretty">
+                    En <strong>Frutas Simón</strong>, entendemos que la alimentación es la base de tu bienestar. Ubicados en el corazón de San José, Zaragoza, nos esforzamos cada día por seleccionar las mejores frutas y verduras de temporada, priorizando el producto local y la frescura absoluta.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i> <span>Fruta de temporada seleccionada manualmente.</span></li>
+                    <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i> <span>Atención personalizada y cercana.</span></li>
+                    <li class="flex items-start"><i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i> <span>Compromiso con la calidad y el sabor.</span></li>
+                </ul>
+            </div>
+            <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=600" alt="Interior tienda" class="rounded-2xl shadow-lg">
+                <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&q=80&w=600" alt="Cesta de vegetales frescos" class="rounded-2xl shadow-lg mt-8 object-cover h-full">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Productos -->
+    <section id="productos" class="py-20 bg-stone-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl text-primary mb-4">Nuestra Selección</h2>
+                <p class="text-gray-500">Lo mejor que la tierra nos ofrece en cada estación.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Producto 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&q=80&w=600" alt="Naranjas" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Cítricos del Sol</h3>
+                        <p class="text-gray-500 text-sm mb-4">Naranjas y mandarinas con todo el zumo y la vitamina C.</p>
+                        <span class="text-primary font-semibold">Temporada Actual</span>
+                    </div>
+                </div>
+                <!-- Producto 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://images.unsplash.com/photo-1512149177596-f817c7ef5d4c?auto=format&fit=crop&q=80&w=600" alt="Verdura" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Huerta de Aragón</h3>
+                        <p class="text-gray-500 text-sm mb-4">Borraja, acelga y hortalizas frescas de nuestra ribera.</p>
+                        <span class="text-primary font-semibold">Producto Local</span>
+                    </div>
+                </div>
+                <!-- Producto 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&q=80&w=600" alt="Frutos rojos" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Frutos Rojos</h3>
+                        <p class="text-gray-500 text-sm mb-4">Fresas, arándanos y frambuesas dulces y maduros.</p>
+                        <span class="text-primary font-semibold">Calidad Extra</span>
+                    </div>
+                </div>
+                <!-- Producto 4 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=600" alt="Lácteos" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Complementos</h3>
+                        <p class="text-gray-500 text-sm mb-4">Huevos camperos, frutos secos y productos gourmet.</p>
+                        <span class="text-primary font-semibold">Selección Especial</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto e Información -->
+    <section id="contacto" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Info -->
+                <div>
+                    <h2 class="text-4xl text-primary mb-8">¿Dónde estamos?</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-location-dot text-2xl text-orange-500 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Dirección</h4>
+                                <p class="text-gray-600">Av. de San José, 175, 50007 Zaragoza</p>
+                                <a href="https://maps.google.com/?q=Av. de San José, 175, 50007 Zaragoza" target="_blank" class="text-primary underline mt-2 inline-block">Ver en Google Maps</a>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-clock text-2xl text-orange-500 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Horario de Apertura</h4>
+                                <ul class="text-gray-600">
+                                    <li class="flex justify-between w-64 border-b py-1"><span>Lunes - Viernes:</span> <span>09:00 - 14:30 | 17:00 - 20:30</span></li>
+                                    <li class="flex justify-between w-64 border-b py-1"><span>Sábados:</span> <span>09:00 - 14:30</span></li>
+                                    <li class="flex justify-between w-64 py-1 font-semibold text-red-500"><span>Domingos:</span> <span>Cerrado</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fa-solid fa-phone text-2xl text-orange-500 mt-1 mr-4"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Teléfono</h4>
+                                <p class="text-gray-600">Llámanos o envíanos un WhatsApp:</p>
+                                <a href="tel:670483988" class="text-2xl font-bold text-primary">670 48 39 88</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mapa / Form -->
+                <div class="bg-gray-100 rounded-3xl p-8 flex flex-col items-center justify-center text-center">
+                    <div class="mb-6 p-6 bg-white rounded-2xl shadow-sm w-full">
+                        <i class="fa-solid fa-house-chimney text-5xl text-primary mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-4">Pedido a Domicilio</h3>
+                        <p class="text-gray-600 mb-6">¿No puedes venir? No te preocupes. Llámanos y preparamos tu cesta para llevártela hoy mismo.</p>
+                        <a href="https://wa.me/34670483988" class="inline-block bg-green-500 text-white px-8 py-3 rounded-full font-bold hover:bg-green-600 transition">
+                            <i class="fa-brands fa-whatsapp mr-2"></i> Pedir por WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-10 border-b border-white/10 pb-10">
+                <div class="mb-6 md:mb-0">
+                    <span class="text-3xl font-bold">Frutas Simón</span>
+                    <p class="mt-2 text-white/70">Tu frutería de confianza en Zaragoza desde siempre.</p>
+                </div>
+                <div class="flex space-x-6 text-2xl">
+                    <a href="#" class="hover:text-orange-400"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-orange-400"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-orange-400"><i class="fa-brands fa-google"></i></a>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-white/60">
+                <button onclick="openModal('modal-aviso')" class="hover:text-white underline">Aviso Legal</button>
+                <button onclick="openModal('modal-privacidad')" class="hover:text-white underline">Política de Privacidad</button>
+                <button onclick="openModal('modal-cookies')" class="hover:text-white underline">Política de Cookies</button>
+                <span>© 2024 Frutas Simón. Todos los derechos reservados.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Banner Cookies -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-stone-900 text-white p-4 z-50 transform translate-y-full transition-transform duration-500">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm">Utilizamos cookies propias y de terceros para mejorar tu experiencia y mostrarte contenido relevante. ¿Aceptas?</p>
+            <div class="flex gap-4">
+                <button onclick="acceptCookies()" class="bg-white text-stone-900 px-6 py-2 rounded-full font-bold text-sm">Aceptar</button>
+                <button onclick="acceptCookies()" class="border border-white/30 px-6 py-2 rounded-full text-sm">Configurar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES LEGALES -->
+    
+    <!-- Aviso Legal -->
+    <div id="modal-aviso" class="legal-modal">
+        <div class="bg-white max-w-4xl mx-auto rounded-3xl p-8 relative">
+            <button onclick="closeModal('modal-aviso')" class="absolute top-6 right-6 text-gray-400 hover:text-gray-800"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 class="text-3xl mb-6 text-primary">Aviso Legal</h2>
+            <div class="prose prose-sm max-w-none text-gray-600 space-y-4 text-pretty">
+                <p>En cumplimiento con el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico, se exponen los siguientes datos identificativos:</p>
+                <p><strong>Titular:</strong> Frutas Simón (Nombre comercial del titular autónomo/SL correspondiente)</p>
+                <p><strong>CIF/NIF:</strong> (Indicar NIF aquí)</p>
+                <p><strong>Domicilio:</strong> Av. de San José, 175, 50007 Zaragoza</p>
+                <p><strong>Contacto:</strong> 670 48 39 88 / (Email de contacto)</p>
+                <p>El acceso y uso de este sitio web atribuye la condición de usuario, que acepta, desde dicho acceso, los términos aquí recogidos. El contenido de la web tiene carácter informativo sobre los servicios y productos de Frutería Simón.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Política de Privacidad -->
+    <div id="modal-privacidad" class="legal-modal">
+        <div class="bg-white max-w-4xl mx-auto rounded-3xl p-8 relative">
+            <button onclick="closeModal('modal-privacidad')" class="absolute top-6 right-6 text-gray-400 hover:text-gray-800"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 class="text-3xl mb-6 text-primary">Política de Privacidad</h2>
+            <div class="prose prose-sm max-w-none text-gray-600 space-y-4 text-pretty">
+                <p>De conformidad con el Reglamento (UE) 2016/679 (RGPD), informamos:</p>
+                <p><strong>Responsable:</strong> Frutas Simón.</p>
+                <p><strong>Finalidad:</strong> Gestión de pedidos a domicilio, consultas vía WhatsApp/Teléfono y mejora del servicio.</p>
+                <p><strong>Legitimación:</strong> Consentimiento del interesado al contactar con nosotros.</p>
+                <p><strong>Derechos:</strong> Los usuarios pueden ejercer sus derechos de acceso, rectificación, supresión y portabilidad de sus datos enviando una comunicación escrita al domicilio social o por vía electrónica.</p>
+                <p>No cedemos datos a terceros salvo obligación legal o para la correcta gestión de la entrega de pedidos.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Política de Cookies -->
+    <div id="modal-cookies" class="legal-modal">
+        <div class="bg-white max-w-4xl mx-auto rounded-3xl p-8 relative">
+            <button onclick="closeModal('modal-cookies')" class="absolute top-6 right-6 text-gray-400 hover:text-gray-800"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 class="text-3xl mb-6 text-primary">Política de Cookies</h2>
+            <div class="prose prose-sm max-w-none text-gray-600 space-y-4 text-pretty">
+                <p>Este sitio web utiliza cookies para mejorar la navegación del usuario. Las cookies son archivos que se descargan en su equipo al acceder a determinadas páginas web.</p>
+                <p><strong>Tipos de cookies utilizadas:</strong></p>
+                <ul class="list-disc pl-5">
+                    <li><strong>Técnicas:</strong> Necesarias para el funcionamiento del sitio.</li>
+                    <li><strong>Analíticas:</strong> Nos permiten cuantificar el número de usuarios y realizar la medición estadística del uso que hacen los usuarios de la web.</li>
+                </ul>
+                <p>El usuario puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menú móvil
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Control de modales
+        function openModal(id) {
+            document.getElementById(id).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cookie Banner
+        window.onload = () => {
+            if (!localStorage.getItem('cookies-accepted')) {
+                setTimeout(() => {
+                    document.getElementById('cookie-banner').classList.remove('translate-y-full');
+                }, 1000);
+            }
+        }
+        function acceptCookies() {
+            localStorage.setItem('cookies-accepted', 'true');
+            document.getElementById('cookie-banner').classList.add('translate-y-full');
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.className === 'legal-modal') {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
